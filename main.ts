@@ -53,17 +53,19 @@ function grow() {
 
 function sameBytes(aStart, aEnd, bStart, bEnd) {
   if (aEnd - aStart !== bEnd - bStart) return false;
+  const d = data;
   for (let i = 0; i < aEnd - aStart; i++) {
-    if (data[aStart + i] !== data[bStart + i]) return false;
+    if (d[aStart + i] !== d[bStart + i]) return false;
   }
   return true;
 }
 
 function addLine(start, end) {
+  const d = data;
   let h1 = 0x811c9dc5 | 0;
   let h2 = 0x27d4eb2f | 0;
   for (let i = start; i < end; i++) {
-    const b = data[i];
+    const b = d[i];
     h1 = Math.imul(h1 ^ b, 0x01000193) | 0;
     h2 = Math.imul(h2 ^ b, 0x9e3779b1) | 0;
   }
